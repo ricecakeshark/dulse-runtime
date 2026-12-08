@@ -13,7 +13,7 @@ class GfxTexture : GpuTexture
 	GpuSampler sampler;
 	GpuTextureCreateInfo create_info;
 
-	this(GraphicsContext gc)
+	this(GraphicsContext gc) pure nothrow @nogc @safe
 	{
 		this.context = gc;
 		super(gc.device);
@@ -31,7 +31,7 @@ class GfxTexture : GpuTexture
 		);
 	}
 
-	typeof(this) set(TypeList...)(TypeList settable_list)
+	typeof(this) set(TypeList...)(TypeList settable_list) pure nothrow @nogc @safe
 	{
 		foreach (ref settable; settable_list)
 		{
@@ -40,20 +40,20 @@ class GfxTexture : GpuTexture
 		return this;
 	}
 
-	typeof(this) set(GpuTextureCreateInfo create_info)
+	typeof(this) set(GpuTextureCreateInfo create_info) pure nothrow @nogc @safe
 	{
 		this.create_info = create_info;
 		return this;
 	}
 
-	typeof(this) set(GpuSampler sampler)
+	typeof(this) set(GpuSampler sampler) pure nothrow @nogc @safe
 	in (sampler !is null)
 	{
 		this.sampler = sampler;
 		return this;
 	}
 
-	typeof(this) create()
+	typeof(this) create() @trusted
 	in (this.create_info != GpuTextureCreateInfo.init)
 	{
 		super.create(this.create_info);

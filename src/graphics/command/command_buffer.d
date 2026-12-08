@@ -12,7 +12,7 @@ alias CommandBuffer = GpuCommandBuffer;
 
 CommandBuffer acquire(
 	CommandBuffer command_buffer,
-)
+) @safe
 {
 	command_buffer.acquire_buffer();
 	return command_buffer;
@@ -21,7 +21,7 @@ CommandBuffer acquire(
 CommandBuffer acquire(
 	CommandBuffer command_buffer,
 	ref GpuSwapchainTexture swapchain_texture,
-)
+) @safe
 {
 	command_buffer.acquire_buffer();
 	command_buffer.acquire_texture(swapchain_texture);
@@ -30,8 +30,8 @@ CommandBuffer acquire(
 
 CommandBuffer copy(
 	CommandBuffer command_buffer,
-	void delegate(ref GpuCopyPass) dlg,
-)
+	void delegate(ref GpuCopyPass) @safe dlg,
+) @safe
 {
 	GpuCopyPass copy_pass = GpuCopyPass(command_buffer);
 	copy_pass.begin();
@@ -43,7 +43,7 @@ CommandBuffer copy(
 CommandBuffer copy(TypeSeq...)(
 	CommandBuffer command_buffer,
 	TypeSeq sequence_list,
-)
+) nothrow @nogc @safe
 in (AliasList!(GfxCopyBufferSequence, GfxCopyTextureSequence).contain_all!(TypeSeq))
 {
 	scope GpuCopyPass copy_pass = GpuCopyPass(command_buffer);
@@ -70,7 +70,7 @@ in (AliasList!(GfxCopyBufferSequence, GfxCopyTextureSequence).contain_all!(TypeS
 
 CommandBuffer render(string debug_label = null, TypeSeq...)(
 	CommandBuffer command_buffer,
-	void delegate(ref RenderPass) dlg,
+	scope void delegate(scope RenderPass) dlg,
 	TypeSeq info_list,
 )
 in (ColorTargetInfo.contain_all!TypeSeq)
@@ -113,60 +113,44 @@ in (ColorTargetInfo.contain_all!TypeSeq)
 	return command_buffer;
 }
 
-CommandBuffer render(
-	CommandBuffer command_buffer,
-	void delegate(ref RenderPass) dlg,
-	in GpuColorTargetInfo[] color_target_info_list,
-	in GpuDepthStencilTargetInfo depth_stencil_target_info,
-)
-{
-	RenderPass render_pass = RenderPass(command_buffer);
-	render_pass.begin(
-		color_target_info_list,
-		depth_stencil_target_info,
-	);
-	dlg(render_pass);
-	render_pass.end();
-	return command_buffer;
-}
-
-CommandBuffer render(
-	CommandBuffer command_buffer,
-	void delegate(ref RenderPass) dlg,
-	in GpuColorTargetInfo[] color_target_info_list,
-)
-{
-	RenderPass render_pass = RenderPass(command_buffer);
-	render_pass.begin(
-		color_target_info_list,
-	);
-	dlg(render_pass);
-	render_pass.end();
-	return command_buffer;
-}
-
 // begin() -> process -> end() with Compute pass.
-CommandBuffer compute(
+CommandBuffer compute(string debug_label = null)(
 	CommandBuffer command_buffer,
-	void delegate(ref ComputePass) dlg,
+	scope void delegate(scope ComputePass) dlg,
 )
 {
-	ComputePass compute_pass = ComputePass(command_buffer);
+	scope ComputePass compute_pass = ComputePass(command_buffer);
+	static if (debug_label !is null)
+	{
+		command_buffer.push(debug_label);
+		scope (exit)
+		{
+			command_buffer.pop();
+		}
+	}
 	compute_pass.begin();
 	dlg(compute_pass);
 	compute_pass.end();
 	return command_buffer;
 }
 
-CommandBuffer compute(TypeSeq...)(
+CommandBuffer compute(string debug_label = null, TypeSeq...)(
 	CommandBuffer command_buffer,
-	void delegate(ref ComputePass) dlg,
+	scope void delegate(scope ComputePass) dlg,
 	TypeSeq bindable_list,
-) //in (ComputeBinding.contain_all!TypeSeq)
+) if (ComputeBinding.contain_all!TypeSeq)
 {
 	import std : map, array;
 
-	ComputePass compute_pass = ComputePass(command_buffer);
+	scope ComputePass compute_pass = ComputePass(command_buffer);
+	static if (debug_label !is null)
+	{
+		command_buffer.push(debug_label);
+		scope (exit)
+		{
+			command_buffer.pop();
+		}
+	}
 
 	compute_pass.begin(
 		(cast(GpuStorageTextureReadWriteBinding[])[
@@ -189,44 +173,11 @@ CommandBuffer compute(TypeSeq...)(
 	return command_buffer;
 }
 
-CommandBuffer compute(
-	CommandBuffer command_buffer,
-	void delegate(ref ComputePass) dlg,
-	in GpuStorageTextureReadWriteBinding[] texture_binding_list,
-	in GpuStorageBufferReadWriteBinding[] buffer_binding_list,
-)
-{
-	ComputePass compute_pass = ComputePass(command_buffer);
-	compute_pass.begin(
-		texture_binding_list,
-		buffer_binding_list,
-	);
-	dlg(compute_pass);
-	compute_pass.end();
-	return command_buffer;
-}
-
-CommandBuffer compute(
-	CommandBuffer command_buffer,
-	void delegate(
-		ref ComputePass) dlg,
-	in GpuStorageTextureReadWriteBinding[] texture_binding_list,
-)
-{
-	ComputePass compute_pass = ComputePass(command_buffer);
-	compute_pass.begin(
-		texture_binding_list,
-	);
-	dlg(compute_pass);
-	compute_pass.end();
-	return command_buffer;
-}
-
 CommandBuffer blit(
 	CommandBuffer cb,
 	Texture texture_src,
 	Texture texture_dest,
-)
+) nothrow @nogc @safe
 {
 	cb.blit(
 		GpuBlitInfo(
@@ -247,8 +198,8 @@ alias ComputeBinding = AliasList!(
 	GpuStorageTextureReadWriteBinding,
 	GpuStorageBufferReadWriteBinding,
 	GpuStorageBuffer,
+	StorageBuffer,
 	GpuTextureSamplerBinding,
-
 );
 
 template to_strw_binding(alias symbol)

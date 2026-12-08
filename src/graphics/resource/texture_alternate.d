@@ -10,7 +10,7 @@ struct GfxTextureAlternate
 	int swap_state = 0;
 	Texture texture_alpha, texture_beta;
 
-	this(GraphicsContext context)
+	this(GraphicsContext context) pure nothrow @safe
 	{
 		context.create(
 			this.texture_alpha,
@@ -36,14 +36,14 @@ struct GfxTextureAlternate
 		return [this.texture_alpha, this.texture_beta];
 	}
 
-	typeof(this) create(in GpuTextureCreateInfo tci)
+	typeof(this) create(in GpuTextureCreateInfo tci) @safe
 	{
 		this.texture_alpha.create(tci);
 		this.texture_beta.create(tci);
 		return this;
 	}
 
-	typeof(this) release()
+	typeof(this) release() nothrow @nogc @safe
 	{
 		this.texture_alpha.release();
 		this.texture_beta.release();

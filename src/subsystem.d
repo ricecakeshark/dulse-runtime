@@ -4,7 +4,7 @@ import dulse.core;
 import dulse_gfx;
 import std.meta:AliasSeq;
 
-Core append_gio_subsystem(ref Core core)
+Core append_gio_subsystem(ref Core core) @trusted
 {
 	core.subsystem.append!(
 		SDLSubsystem,

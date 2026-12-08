@@ -41,19 +41,19 @@ final class TextManager
 		return this;
 	}
 
-	typeof(this) apply(in Event[] event_list...)
+	typeof(this) apply(in Event[] event_list...) pure nothrow @safe
 	{
 		this.state.apply(event_list);
 		return this;
 	}
 
-	typeof(this) start()
+	typeof(this) start() @safe
 	{
 		start_text_input(this.window);
 		return this;
 	}
 
-	typeof(this) stop()
+	typeof(this) stop() @safe
 	{
 		stop_text_input(this.window);
 		return this;

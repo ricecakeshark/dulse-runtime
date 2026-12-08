@@ -73,7 +73,7 @@ class GfxGraphicsContext
 		GfxTexture, GfxTextureAlternate
 	);
 
-	this()
+	this() pure nothrow @safe
 	{
 		this.resource_store = new ResourceStore!ResourceType();
 		return;
@@ -99,7 +99,7 @@ class GfxGraphicsContext
 		in int client_height,
 		in string clinet_title,
 		in GpuBackend backend = GpuBackend.none,
-	)
+	) @safe
 	{
 		this.device = new GpuDevice();
 		this.device.create(backend);
@@ -110,14 +110,14 @@ class GfxGraphicsContext
 		return this;
 	}
 
-	typeof(this) finalize()
+	typeof(this) finalize() @trusted
 	{
 		this.resource_store.release_all();
 		this.release();
 		return this;
 	}
 
-	typeof(this) release()
+	typeof(this) release() nothrow @nogc @safe
 	{
 		if (this.window !is null && this.device !is null)
 		{

@@ -5,7 +5,6 @@ import dulse.input.event.mouse;
 import dulse.math.linalg.vector;
 import sdl.events : SDL_MouseMotionEvent, SDL_MouseButtonEvent, SDL_MouseWheelEvent;
 
-
 MouseMotionEvent mouse_motion_event(in SDL_MouseMotionEvent motion) pure nothrow @nogc @trusted
 {
 	return MouseMotionEvent(

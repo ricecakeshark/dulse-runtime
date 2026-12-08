@@ -28,7 +28,8 @@ struct GfxComputePipelineCreateInfo
 	uint threadcount_y;
 	uint threadcount_z;
 
-	GpuComputePipelineCreateInfo opCast(Type : GpuComputePipelineCreateInfo)() const pure nothrow @nogc
+	GpuComputePipelineCreateInfo opCast(Type : GpuComputePipelineCreateInfo)(
+	) const pure nothrow @nogc
 	{
 		return GpuComputePipelineCreateInfo(
 			shader_file.code.length,

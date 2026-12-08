@@ -35,7 +35,7 @@ class GamepadManager
 		return this;
 	}
 
-	typeof(this) try_open()
+	typeof(this) try_open() @safe
 	{
 		if (this.gamepad_list[0].opened)
 		{
@@ -49,7 +49,7 @@ class GamepadManager
 		return this;
 	}
 
-	typeof(this) apply(in Event[] event_list...) pure nothrow
+	typeof(this) apply(in Event[] event_list...) pure nothrow @safe
 	{
 		this.gamepad_list[0].apply(event_list);
 		return this;

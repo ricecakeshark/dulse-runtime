@@ -47,7 +47,7 @@ class GfxTextContext
 		return this;
 	}
 
-	typeof(this) release()
+	typeof(this) release() nothrow @nogc @safe
 	{
 		this.text.release();
 		this.text_engine.release();
@@ -58,7 +58,7 @@ class GfxTextContext
 	typeof(this) get_draw_data(G : GfxGeometry!(V, I), V, I)(
 		ref GfxMesh mesh,
 		out GpuRefTexture[] texture_list
-	)
+	) nothrow @trusted
 	{
 		scope TTF_GPUAtlasDrawSequence* sequence_ptr;
 
@@ -77,11 +77,15 @@ class GfxTextContext
 			temp_vertex_list.clear();
 			temp_index_list.clear();
 
+			// make safer
+			scope const _xy = seq.xy[0 .. seq.num_vertices];
+			scope const _uv = seq.uv[0 .. seq.num_vertices];
+
 			foreach (count; 0 .. seq.numVertices)
 			{
 				temp_vertex_list ~= V(
-					Vec3(seq.xy[count].x, seq.xy[count].y, 0.0f,),
-					Vec2(seq.uv[count].x, seq.uv[count].y,),
+					Vec3(_xy[count].x, _xy[count].y, 0.0f,),
+					Vec2(_uv[count].x, _uv[count].y,),
 				);
 			}
 			foreach (count; 0 .. seq.numIndices)

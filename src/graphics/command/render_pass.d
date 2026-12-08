@@ -12,7 +12,9 @@ import std.array : array, staticArray;
 
 alias RenderPass = GpuRenderPass;
 
-ref RenderPass bind_all(TypeSeq...)(return ref RenderPass pass, TypeSeq bindable_list)
+ref RenderPass bind_all(TypeSeq...)(
+	return ref RenderPass pass, TypeSeq bindable_list
+)
 {
 	static if (contain_type!(GraphicsPipeline, TypeSeq))
 	{

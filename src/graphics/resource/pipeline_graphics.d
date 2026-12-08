@@ -11,13 +11,13 @@ class GfxGraphicsPipeline : GpuGraphicsPipeline
 	GpuVertexShader vertex_shader;
 	GpuFragmentShader fragment_shader;
 
-	this(GpuDevice device)
+	this(GpuDevice device) pure nothrow @nogc @safe
 	{
 		super(device);
 		return;
 	}
 
-	this(GraphicsContext context)
+	this(GraphicsContext context) pure nothrow @nogc @safe
 	{
 		super(context.device);
 		return;
@@ -32,25 +32,25 @@ class GfxGraphicsPipeline : GpuGraphicsPipeline
 		return this;
 	}
 
-	typeof(this) bind(GfxGraphicsPipelineCreateInfo create_info)
+	typeof(this) bind(GfxGraphicsPipelineCreateInfo create_info) pure nothrow @nogc @safe
 	{
 		this.create_info = create_info;
 		return this;
 	}
 
-	typeof(this) bind(GpuVertexShader vertex_shader)
+	typeof(this) bind(GpuVertexShader vertex_shader) pure nothrow @nogc @safe
 	{
 		create_info.vertex_shader = vertex_shader;
 		return this;
 	}
 
-	typeof(this) bind(GpuFragmentShader fragment_shader)
+	typeof(this) bind(GpuFragmentShader fragment_shader) pure nothrow @nogc @safe
 	{
 		create_info.fragment_shader = fragment_shader;
 		return this;
 	}
 
-	typeof(this) create()
+	typeof(this) create() @trusted
 	in (this.create_info.vertex_shader !is null)
 	in (this.create_info.fragment_shader !is null)
 	{
@@ -58,7 +58,7 @@ class GfxGraphicsPipeline : GpuGraphicsPipeline
 		return this;
 	}
 
-	typeof(this) create(GfxGraphicsPipelineCreateInfo create_info)
+	typeof(this) create(GfxGraphicsPipelineCreateInfo create_info) @trusted
 	{
 		this.create_info = create_info;
 		super.create(cast(GpuGraphicsPipelineCreateInfo) create_info);

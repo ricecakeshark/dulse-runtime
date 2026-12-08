@@ -31,7 +31,7 @@ final class MouseManager
 		return this;
 	}
 
-	typeof(this) apply(in Event[] event_list)
+	typeof(this) apply(in Event[] event_list) nothrow @nogc @safe
 	{
 		this.mouse.apply(event_list);
 		return this;
@@ -57,7 +57,7 @@ struct Mouse
 		return this;
 	}
 
-	void apply(in Event[] event_list...) pure nothrow
+	void apply(in Event[] event_list...) pure nothrow @nogc @safe
 	{
 		this.state_list.tail.apply(event_list);
 		return;

@@ -11,7 +11,7 @@ class GfxComputePipeline : GpuComputePipeline
 {
 	protected GfxComputePipelineCreateInfo _create_info;
 
-	this(GraphicsContext gc)
+	this(GraphicsContext gc) pure nothrow @nogc @safe
 	{
 		super(gc.device);
 		return;
@@ -22,13 +22,13 @@ class GfxComputePipeline : GpuComputePipeline
 		return this._create_info;
 	}
 
-	typeof(this) bind(GfxComputePipelineCreateInfo info)
+	typeof(this) bind(GfxComputePipelineCreateInfo info) pure nothrow @nogc @safe
 	{
 		this._create_info = info;
 		return this;
 	}
 
-	typeof(this) create()
+	typeof(this) create() @trusted
 	{
 		super.create(cast(GpuComputePipelineCreateInfo) this._create_info);
 		return this;

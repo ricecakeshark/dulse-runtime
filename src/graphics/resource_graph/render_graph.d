@@ -19,7 +19,7 @@ struct RenderGraph
 
 	ref typeof(this) render(
 		string name,
-		void delegate(ref RenderPass) dlg,
+		scope void delegate(scope RenderPass) dlg,
 	) return
 	{
 		if (index(name).depth_target.isNull)
