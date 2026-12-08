@@ -76,6 +76,14 @@ CommandBuffer render(string debug_label = null, TypeSeq...)(
 in (ColorTargetInfo.contain_all!TypeSeq)
 {
 	scope RenderPass render_pass = RenderPass(command_buffer);
+	scope GpuColorTargetInfo[] color_info
+		= cast(GpuColorTargetInfo[])[
+			filter_by_type!(GpuColorTargetInfo, info_list)
+	];
+	scope GpuDepthStencilTargetInfo[] depth_info
+		= (cast(GpuDepthStencilTargetInfo[])[
+			filter_by_type!(GpuDepthStencilTargetInfo, info_list)
+	]);
 	static if (debug_label !is null)
 	{
 		command_buffer.push(debug_label);
@@ -84,14 +92,19 @@ in (ColorTargetInfo.contain_all!TypeSeq)
 			command_buffer.pop();
 		}
 	}
-	render_pass.begin(
-		cast(GpuColorTargetInfo[])[
-		filter_by_type!(GpuColorTargetInfo, info_list)
-	],
-		(cast(GpuDepthStencilTargetInfo[])[
-		filter_by_type!(GpuDepthStencilTargetInfo, info_list)
-	])[0],
-	);
+	if (depth_info.length >= 1)
+	{
+		render_pass.begin(
+			(color_info.length >= 1) ? color_info : null,
+			depth_info[0],
+		);
+	}
+	else
+	{
+		render_pass.begin(
+			(color_info.length >= 1) ? color_info : null,
+		);
+	}
 	scope (exit)
 	{
 		render_pass.end();
