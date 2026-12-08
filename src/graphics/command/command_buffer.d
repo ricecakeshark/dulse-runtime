@@ -68,7 +68,7 @@ in (AliasList!(GfxCopyBufferSequence, GfxCopyTextureSequence).contain_all!(TypeS
 	return command_buffer;
 }
 
-CommandBuffer render(TypeSeq...)(
+CommandBuffer render(string debug_label = null, TypeSeq...)(
 	CommandBuffer command_buffer,
 	void delegate(ref RenderPass) dlg,
 	TypeSeq info_list,
@@ -76,16 +76,27 @@ CommandBuffer render(TypeSeq...)(
 in (ColorTargetInfo.contain_all!TypeSeq)
 {
 	scope RenderPass render_pass = RenderPass(command_buffer);
+	static if (debug_label !is null)
+	{
+		command_buffer.push(debug_label);
+		scope (exit)
+		{
+			command_buffer.pop();
+		}
+	}
 	render_pass.begin(
 		cast(GpuColorTargetInfo[])[
 		filter_by_type!(GpuColorTargetInfo, info_list)
 	],
 		(cast(GpuDepthStencilTargetInfo[])[
-			filter_by_type!(GpuDepthStencilTargetInfo, info_list)
+		filter_by_type!(GpuDepthStencilTargetInfo, info_list)
 	])[0],
 	);
+	scope (exit)
+	{
+		render_pass.end();
+	}
 	dlg(render_pass);
-	render_pass.end();
 	return command_buffer;
 }
 
