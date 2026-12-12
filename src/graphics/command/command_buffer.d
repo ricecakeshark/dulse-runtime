@@ -10,21 +10,32 @@ import dulse.core.meta;
 
 alias CommandBuffer = GpuCommandBuffer;
 
-CommandBuffer acquire(
+CommandBuffer begin(
 	CommandBuffer command_buffer,
 ) @safe
 {
 	command_buffer.acquire_buffer();
+	command_buffer.push("a frame");
 	return command_buffer;
 }
 
-CommandBuffer acquire(
+CommandBuffer begin(
 	CommandBuffer command_buffer,
 	ref GpuSwapchainTexture swapchain_texture,
 ) @safe
 {
 	command_buffer.acquire_buffer();
 	command_buffer.acquire_texture(swapchain_texture);
+	command_buffer.push("a frame");
+	return command_buffer;
+}
+
+CommandBuffer end(
+	CommandBuffer command_buffer,
+)
+{
+	command_buffer.pop();
+	command_buffer.submit();
 	return command_buffer;
 }
 
@@ -179,12 +190,19 @@ CommandBuffer blit(
 	Texture texture_dest,
 ) nothrow @nogc @safe
 {
+	cb.push("blit texture");
+	scope (exit)
+	{
+		cb.pop();
+	}
+
 	cb.blit(
 		GpuBlitInfo(
 			GpuBlitRegion(texture_src),
 			GpuBlitRegion(texture_dest),
 	),
 	);
+
 	return cb;
 }
 
