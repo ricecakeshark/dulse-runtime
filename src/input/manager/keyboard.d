@@ -1,7 +1,7 @@
-module dulse_gfx.input.manager.keyboard;
+module dulse_runtime.input.manager.keyboard;
 
-import dulse.input;
-import dulse.core.container.ring_buffer;
+import dulse_core.input;
+import dulse_core.core.container.ring_buffer;
 import dulse_sdl.input.keyboard;
 import core.time : MonoTime;
 

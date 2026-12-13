@@ -1,8 +1,8 @@
-module dulse_gfx.input.converter.gamepad;
+module dulse_runtime.input.converter.gamepad;
 
-import dulse.input.device.gamepad;
-import dulse.input.event.gamepad;
-import dulse.math.linalg.vector;
+import dulse_core.input.device.gamepad;
+import dulse_core.input.event.gamepad;
+import dulse_core.math.linalg.vector;
 import sdl.events : SDL_GamepadAxisEvent, SDL_GamepadButtonEvent;
 
 GamepadButtonEvent gamepad_button_event(in SDL_GamepadButtonEvent gbutton) pure nothrow @nogc @trusted

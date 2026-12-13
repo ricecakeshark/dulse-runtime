@@ -1,7 +1,7 @@
-module dulse_gfx.graphics.resource.texture_alternate;
+module dulse_runtime.graphics.resource.texture_alternate;
 
 import dulse_sdl.graphics;
-import dulse_gfx.graphics;
+import dulse_runtime.graphics;
 
 alias TextureAlternate = GfxTextureAlternate;
 

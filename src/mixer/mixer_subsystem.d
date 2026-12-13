@@ -1,8 +1,8 @@
-module dulse_gfx.mixer.mixer_subsystem;
+module dulse_runtime.mixer.mixer_subsystem;
 
-import dulse.subsystem;
+import dulse_core.subsystem;
 import dulse_sdl.mixer;
-//import dulse.core.core;
+//import dulse_core.core.core;
 import std.exception : enforce;
 
 class MixerSubsystem : Subsystem!MixerSubsystem

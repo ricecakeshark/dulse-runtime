@@ -1,8 +1,8 @@
-module dulse_gfx.input.manager.mouse;
+module dulse_runtime.input.manager.mouse;
 
-import dulse.input;
-import dulse.core.container.ring_buffer;
-import dulse.math.linalg.vector;
+import dulse_core.input;
+import dulse_core.core.container.ring_buffer;
+import dulse_core.math.linalg.vector;
 import dulse_sdl.input.mouse;
 
 final class MouseManager

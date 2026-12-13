@@ -1,8 +1,8 @@
-# Dulse-gfx
+# Dulse-runtime
 
 ## Overview
 
-Dulse-gfx assist to develop graphical applicaiton mainly.
+Dulse-runtime assist to develop graphical applicaiton mainly.
 
 ## Lisence
 
@@ -12,19 +12,19 @@ Mozilla Public License Version 2.0
 
 dub.sdl
 ```SDL
-dependency "dulse-gfx" version=">=0.0.0"
+dependency "dulse-runtime" version="~>0.2"
 ```
 
 dub.json
 ```JSON
 "dependencies":{
-	"dulse-gfx":">=0.0.0"
+	"dulse-runtime":"~>0.2"
 }
 ```
 
 import in D
 ```Dlang
-import dulse_gfx;
+import dulse_runtime;
 ```
 
 ## Copyright

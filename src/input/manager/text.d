@@ -1,7 +1,7 @@
-module dulse_gfx.input.manager.text;
+module dulse_runtime.input.manager.text;
 
-import dulse.input.event.event;
-import dulse.input.state.text;
+import dulse_core.input.event.event;
+import dulse_core.input.state.text;
 import dulse_sdl.input.text;
 import dulse_sdl.video.window;
 

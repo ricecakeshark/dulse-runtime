@@ -1,7 +1,7 @@
-module dulse_gfx.sdl.sdl_subsystem;
+module dulse_runtime.sdl.sdl_subsystem;
 
-import dulse.subsystem;
-import dulse.logger;
+import dulse_core.subsystem;
+import dulse_core.logger;
 import dulse_sdl.core;
 import std.format : format;
 

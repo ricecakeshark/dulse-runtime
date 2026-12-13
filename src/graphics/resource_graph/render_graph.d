@@ -1,7 +1,7 @@
-module dulse_gfx.graphics.resource_graph.render_graph;
+module dulse_runtime.graphics.resource_graph.render_graph;
 
 import dulse_sdl.graphics;
-import dulse_gfx.graphics;
+import dulse_runtime.graphics;
 import std.algorithm : all;
 import std.typecons : Nullable;
 

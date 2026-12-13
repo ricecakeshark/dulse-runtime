@@ -1,6 +1,6 @@
-module dulse_gfx.input.converter.text;
+module dulse_runtime.input.converter.text;
 
-import dulse.input.event.text;
+import dulse_core.input.event.text;
 import sdl.events : SDL_TextEditingEvent, SDL_TextEditingCandidatesEvent, SDL_TextInputEvent;
 import std.string : fromStringz;
 import std.algorithm : map;

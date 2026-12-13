@@ -1,4 +1,4 @@
-module dulse_gfx.graphics.resource_graph.resource_id;
+module dulse_runtime.graphics.resource_graph.resource_id;
 
 struct ResourceId
 {

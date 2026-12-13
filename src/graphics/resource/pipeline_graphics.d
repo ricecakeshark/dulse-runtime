@@ -1,7 +1,7 @@
-module dulse_gfx.graphics.resource.pipeline_graphics;
+module dulse_runtime.graphics.resource.pipeline_graphics;
 
 import dulse_sdl.graphics;
-import dulse_gfx.graphics;
+import dulse_runtime.graphics;
 
 alias GraphicsPipeline = GfxGraphicsPipeline;
 

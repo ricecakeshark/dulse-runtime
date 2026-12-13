@@ -1,3 +1,3 @@
-module dulse_gfx.audio;
+module dulse_runtime.audio;
 
-public import dulse_gfx.audio.audio_subsystem;
+public import dulse_runtime.audio.audio_subsystem;

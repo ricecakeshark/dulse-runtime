@@ -1,8 +1,8 @@
-module dulse_gfx.text.text_context;
+module dulse_runtime.text.text_context;
 
-import dulse.core;
-import dulse.graphics;
-import dulse.math;
+import dulse_core.core;
+import dulse_core.graphics;
+import dulse_core.math;
 import dulse_sdl.graphics;
 import dulse_sdl.text;
 import dulse_sdl.video.surface;

@@ -1,12 +1,12 @@
-module dulse_gfx.graphics.command.render_pass;
+module dulse_runtime.graphics.command.render_pass;
 
-import dulse_gfx.graphics.desc;
-import dulse_gfx.graphics.command;
-import dulse_gfx.graphics.resource;
+import dulse_runtime.graphics.desc;
+import dulse_runtime.graphics.command;
+import dulse_runtime.graphics.resource;
 import dulse_sdl.graphics.desc : GpuTextureSamplerBinding;
 import dulse_sdl.graphics.command : GpuRenderPass;
 import dulse_sdl.graphics.resource : GpuGraphicsPipeline;
-import dulse.core.meta;
+import dulse_core.core.meta;
 import std.algorithm : map;
 import std.array : array, staticArray;
 

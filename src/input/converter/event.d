@@ -1,7 +1,7 @@
-module dulse_gfx.input.converter.event;
+module dulse_runtime.input.converter.event;
 
-import dulse.input.event;
-import dulse_gfx.input.converter;
+import dulse_core.input.event;
+import dulse_runtime.input.converter;
 import sdl.events;
 import std.array : appender, Appender, RefAppender;
 

@@ -1,10 +1,10 @@
-module dulse_gfx.input.action_subsystem;
+module dulse_runtime.input.action_subsystem;
 
-import dulse.core.container : MonoPool, TypedTable;
-import dulse.subsystem;
-import dulse.input;
-import dulse.math.linalg : Vec1, Vec2;
-import dulse_gfx.input;
+import dulse_core.core.container : MonoPool, TypedTable;
+import dulse_core.subsystem;
+import dulse_core.input;
+import dulse_core.math.linalg : Vec1, Vec2;
+import dulse_runtime.input;
 
 class ActionSubsystem : Subsystem!ActionSubsystem
 {

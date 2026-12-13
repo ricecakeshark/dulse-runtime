@@ -1,4 +1,4 @@
-module dulse_gfx.graphics.resource.fence;
+module dulse_runtime.graphics.resource.fence;
 
 import dulse_sdl.graphics.resource.fence;
 

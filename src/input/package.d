@@ -1,7 +1,7 @@
-module dulse_gfx.input;
+module dulse_runtime.input;
 
-public import dulse_gfx.input.converter;
-public import dulse_gfx.input.manager;
+public import dulse_runtime.input.converter;
+public import dulse_runtime.input.manager;
 
-public import dulse_gfx.input.action_subsystem;
-public import dulse_gfx.input.input_subsystem;
+public import dulse_runtime.input.action_subsystem;
+public import dulse_runtime.input.input_subsystem;

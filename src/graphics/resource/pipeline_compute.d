@@ -1,7 +1,7 @@
-module dulse_gfx.graphics.resource.pipeline_compute;
+module dulse_runtime.graphics.resource.pipeline_compute;
 
-import dulse_gfx.graphics.graphics_context;
-import dulse_gfx.graphics.desc;
+import dulse_runtime.graphics.graphics_context;
+import dulse_runtime.graphics.desc;
 import dulse_sdl.graphics.desc;
 import dulse_sdl.graphics.resource : GpuComputePipeline;
 

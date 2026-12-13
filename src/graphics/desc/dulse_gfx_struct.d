@@ -1,4 +1,4 @@
-module dulse_gfx.graphics.desc.dulse_gfx_struct;
+module dulse_runtime.graphics.desc.dulse_gfx_struct;
 
 import dulse_sdl.graphics.resource;
 

@@ -1,6 +1,6 @@
-module dulse_gfx.text.render_text;
+module dulse_runtime.text.render_text;
 
-import dulse.graphics;
+import dulse_core.graphics;
 import dulse_sdl.graphics.command;
 import dulse_sdl.graphics.desc;
 import dulse_sdl.graphics.resource.texture;

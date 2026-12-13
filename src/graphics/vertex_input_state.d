@@ -1,4 +1,4 @@
-module dulse_gfx.graphics.vertex_input_state;
+module dulse_runtime.graphics.vertex_input_state;
 
 import dulse_sdl;
 

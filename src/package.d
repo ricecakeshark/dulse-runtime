@@ -1,10 +1,10 @@
-module dulse_gfx;
+module dulse_runtime;
 
-public import dulse_gfx.audio;
-public import dulse_gfx.input;
-public import dulse_gfx.mixer;
-public import dulse_gfx.graphics;
-public import dulse_gfx.sdl.sdl_subsystem;
-public import dulse_gfx.text;
+public import dulse_runtime.audio;
+public import dulse_runtime.input;
+public import dulse_runtime.mixer;
+public import dulse_runtime.graphics;
+public import dulse_runtime.sdl.sdl_subsystem;
+public import dulse_runtime.text;
 
-public import dulse_gfx.subsystem;
+public import dulse_runtime.subsystem;

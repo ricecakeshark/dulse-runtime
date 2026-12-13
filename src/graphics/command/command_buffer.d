@@ -1,12 +1,12 @@
-module dulse_gfx.graphics.command.command_buffer;
+module dulse_runtime.graphics.command.command_buffer;
 
 import dulse_sdl.graphics;
 import dulse_sdl.graphics.desc;
-import dulse_gfx.graphics.command;
-import dulse_gfx.graphics.resource;
-import dulse_gfx.graphics.desc.dulse_gfx_struct;
+import dulse_runtime.graphics.command;
+import dulse_runtime.graphics.resource;
+import dulse_runtime.graphics.desc.dulse_gfx_struct;
 
-import dulse.core.meta;
+import dulse_core.core.meta;
 
 alias CommandBuffer = GpuCommandBuffer;
 
@@ -188,7 +188,7 @@ CommandBuffer blit(
 	CommandBuffer cb,
 	Texture texture_src,
 	Texture texture_dest,
-) nothrow @nogc @safe
+) nothrow @safe
 {
 	cb.push("blit texture");
 	scope (exit)

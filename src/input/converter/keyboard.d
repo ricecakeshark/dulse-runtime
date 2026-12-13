@@ -1,7 +1,7 @@
-module dulse_gfx.input.converter.keyboard;
+module dulse_runtime.input.converter.keyboard;
 
-import dulse.input.device.keyboard;
-import dulse.input.event : KeyboardKeyEvent;
+import dulse_core.input.device.keyboard;
+import dulse_core.input.event : KeyboardKeyEvent;
 import sdl.events : SDL_KeyboardEvent;
 import core.time : MonoTime;
 

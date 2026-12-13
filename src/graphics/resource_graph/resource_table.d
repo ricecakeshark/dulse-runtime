@@ -1,7 +1,7 @@
-module dulse_gfx.graphics.resource_table;
+module dulse_runtime.graphics.resource_table;
 
 import dulse_sdl.graphics.resource;
-import dulse.core.container.interfaced_pool;
+import dulse_core.core.container.interfaced_pool;
 
 import std.exception : enforce;
 

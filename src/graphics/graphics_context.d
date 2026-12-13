@@ -1,12 +1,12 @@
-module dulse_gfx.graphics.graphics_context;
+module dulse_runtime.graphics.graphics_context;
 
 import sdl.gpu;
-import dulse.core.container;
+import dulse_core.core.container;
 import dulse_sdl.graphics;
 
 import dulse_sdl.video.window;
-import dulse_gfx.graphics;
-import dulse_gfx.text.text_context;
+import dulse_runtime.graphics;
+import dulse_runtime.text.text_context;
 import std.format : format;
 import std.meta : AliasSeq, staticIndexOf;
 

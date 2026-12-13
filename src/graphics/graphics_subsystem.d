@@ -1,10 +1,10 @@
-module dulse_gfx.graphics.graphics_subsystem;
+module dulse_runtime.graphics.graphics_subsystem;
 
-import dulse_gfx;
+import dulse_runtime;
 
-import dulse.core.core;
-import dulse.subsystem;
-import dulse.core.container.resource_store;
+import dulse_core.core.core;
+import dulse_core.subsystem;
+import dulse_core.core.container.resource_store;
 
 import std.exception : enforce;
 

@@ -1,10 +1,10 @@
-module dulse_gfx.input.manager.gamepad;
+module dulse_runtime.input.manager.gamepad;
 
-import dulse.core.container.ring_buffer;
-import dulse.input.event.event;
-import dulse.input.device.gamepad;
-import dulse.input.state.gamepad;
-import dulse.math.linalg.vector;
+import dulse_core.core.container.ring_buffer;
+import dulse_core.input.event.event;
+import dulse_core.input.device.gamepad;
+import dulse_core.input.state.gamepad;
+import dulse_core.math.linalg.vector;
 import dulse_sdl.input.gamepad;
 import sdl.joystick, sdl.gamepad;
 

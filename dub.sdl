@@ -1,15 +1,15 @@
-name "dulse-gfx"
-description "dulse-gfx is assisting to create graphical app."
+name "dulse-runtime"
+description "dulse-runtime is assisting to create graphical app."
 authors "RiceShark"
 copyright "Copyright © 2025-2026, RiceShark"
 license "MPL-2.0"
 
-dependency "dulse" version="~>0.2"
+dependency "dulse-core" version="~>0.2"
 dependency "dulse-sdl" version="~>0.2"
 dependency "bindbc-sdl" version="~>2.4"
 
 targetType "sourceLibrary"
-targetName "dulse_gfx"
+targetName "dulse_runtime"
 targetPath "build"
 
 importPaths "src"

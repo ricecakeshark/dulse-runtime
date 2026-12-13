@@ -1,2 +1,2 @@
-module dulse_gfx.graphics.resource_graph;
+module dulse_runtime.graphics.resource_graph;
 

@@ -1,4 +1,4 @@
-module dulse_gfx.graphics.command.copy_pass;
+module dulse_runtime.graphics.command.copy_pass;
 
-import dulse.graphics : GfxGeometry;
+import dulse_core.graphics : GfxGeometry;
 import dulse_sdl.graphics.command;

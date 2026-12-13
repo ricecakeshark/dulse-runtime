@@ -1,7 +1,7 @@
-module dulse_gfx.graphics.resource.sampler;
+module dulse_runtime.graphics.resource.sampler;
 
 import dulse_sdl.graphics.resource.texture;
-import dulse_gfx.graphics.resource.texture;
+import dulse_runtime.graphics.resource.texture;
 
 alias Sampler = GpuSampler;
 

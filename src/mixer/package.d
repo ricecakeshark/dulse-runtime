@@ -1,3 +1,3 @@
-module dulse_gfx.mixer;
+module dulse_runtime.mixer;
 
-public import dulse_gfx.mixer.mixer_subsystem;
+public import dulse_runtime.mixer.mixer_subsystem;

@@ -1,4 +1,4 @@
-module dulse_gfx.text;
+module dulse_runtime.text;
 
-public import dulse_gfx.text.render_text;
-public import dulse_gfx.text.text_context;
+public import dulse_runtime.text.render_text;
+public import dulse_runtime.text.text_context;

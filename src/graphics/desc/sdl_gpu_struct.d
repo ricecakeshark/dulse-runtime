@@ -1,9 +1,9 @@
-module dulse_gfx.graphics.desc.sdl_gpu_struct;
+module dulse_runtime.graphics.desc.sdl_gpu_struct;
 
 public import dulse_sdl.graphics.desc;
 import dulse_sdl.graphics.resource.shader;
 import sdl.gpu;
-import dulse_gfx.graphics.resource;
+import dulse_runtime.graphics.resource;
 
 GpuTextureSamplerBinding binding(GfxTexture texture)
 {

@@ -1,8 +1,8 @@
-module dulse_gfx.audio.audio_subsystem;
+module dulse_runtime.audio.audio_subsystem;
 
 import dulse_sdl.audio;
-import dulse.core.core;
-import dulse.subsystem;
+import dulse_core.core.core;
+import dulse_core.subsystem;
 
 class AudioSubsystem : Subsystem!AudioSubsystem
 {

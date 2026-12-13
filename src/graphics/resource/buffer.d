@@ -1,7 +1,7 @@
-module dulse_gfx.graphics.resource.buffer;
+module dulse_runtime.graphics.resource.buffer;
 
-import dulse.graphics.resource.geometry;
-import dulse.graphics.resource.mesh;
+import dulse_core.graphics.resource.geometry;
+import dulse_core.graphics.resource.mesh;
 import dulse_sdl.graphics.resource.buffer;
 import dulse_sdl.video.surface;
 

@@ -1,8 +1,8 @@
-module dulse_gfx.input.converter.mouse;
+module dulse_runtime.input.converter.mouse;
 
-import dulse.input.device.mouse;
-import dulse.input.event.mouse;
-import dulse.math.linalg.vector;
+import dulse_core.input.device.mouse;
+import dulse_core.input.event.mouse;
+import dulse_core.math.linalg.vector;
 import sdl.events : SDL_MouseMotionEvent, SDL_MouseButtonEvent, SDL_MouseWheelEvent;
 
 MouseMotionEvent mouse_motion_event(in SDL_MouseMotionEvent motion) pure nothrow @nogc @trusted

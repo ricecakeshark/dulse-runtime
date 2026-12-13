@@ -1,9 +1,9 @@
-module dulse_gfx.input.input_subsystem;
+module dulse_runtime.input.input_subsystem;
 
-import dulse.core.core;
-import dulse.subsystem;
-import dulse.input.event;
-import dulse_gfx.input;
+import dulse_core.core.core;
+import dulse_core.subsystem;
+import dulse_core.input.event;
+import dulse_runtime.input;
 import sdl.events;
 import std.array : appender, Appender, RefAppender;
 import core.time : MonoTime;
