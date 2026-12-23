@@ -6,6 +6,7 @@ license "MPL-2.0"
 
 dependency "dulse-core" version="~>0.2"
 dependency "dulse-sdl" version="~>0.2"
+dependency "dulse-glslang" version="*"
 dependency "bindbc-sdl" version="~>2.4"
 
 targetType "sourceLibrary"

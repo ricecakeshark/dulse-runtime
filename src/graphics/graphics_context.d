@@ -6,7 +6,9 @@ import dulse_sdl.graphics;
 
 import dulse_sdl.video.window;
 import dulse_runtime.graphics;
+import dulse_runtime.io : ShaderLibrary;
 import dulse_runtime.text.text_context;
+
 import std.format : format;
 import std.meta : AliasSeq, staticIndexOf;
 
@@ -16,6 +18,7 @@ class GfxGraphicsContext
 {
 	public GpuDevice device;
 	public Window window;
+	public ShaderLibrary shader_library;
 	protected int[3] _client_size;
 
 	public ResourceStore!ResourceType resource_store;
@@ -107,6 +110,7 @@ class GfxGraphicsContext
 		this.window.create(client_width, client_height, clinet_title);
 		this._client_size = [client_width, client_height, 1];
 		this.device.claim(this.window);
+		this.shader_library = new ShaderLibrary();
 		return this;
 	}
 
@@ -147,7 +151,7 @@ class GfxGraphicsContext
 	}
 
 	typeof(this) create(Resource)(ref Resource resource)
-	if (staticIndexOf!(Resource, ResourceReleasable) >= 0)
+			if (staticIndexOf!(Resource, ResourceReleasable) >= 0)
 	{
 		if (resource !is null)
 		{
