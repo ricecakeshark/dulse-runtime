@@ -20,8 +20,10 @@ class GfxGraphicsContext
 	public Window window;
 	public ShaderLibrary shader_library;
 	protected int[3] _client_size;
-
 	public ResourceStore!ResourceType resource_store;
+
+	alias shader = shader_library;
+	alias resource = resource_store;
 
 	alias ResourceType = AliasSeq!(
 		ResourcePipeline,
