@@ -1,7 +1,6 @@
 module dulse_runtime.graphics.resource.buffer;
 
-import dulse_core.graphics.resource.geometry;
-import dulse_core.graphics.resource.mesh;
+import dulse_core.graphics.resource;
 import dulse_sdl.graphics.resource.buffer;
 import dulse_sdl.video.surface;
 
@@ -47,6 +46,20 @@ GpuBufferTransferBuffer prepare(M : GfxMesh!(V, I), V, I)(
 		.map(cycle)
 		.set(mesh.vertices!M(), mesh.offset_vertex)
 		.set(mesh.indices!M(), mesh.offset_index)
+		.unmap();
+	return buffer;
+}
+
+GpuBufferTransferBuffer prepare(
+	GpuBufferTransferBuffer buffer,
+	GeometryBinding binding, bool cycle = false,
+) @trusted
+{
+	buffer
+		.create_by_size(cast(uint) binding.size)
+		.map(cycle)
+		.set(binding.vertex_data, 0)
+		.set(binding.index_data, binding.stride_vertex * binding.count_vertex)
 		.unmap();
 	return buffer;
 }
